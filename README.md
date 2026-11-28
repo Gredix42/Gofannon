@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <p align="center">
   <img src="app/public/icons/icon-512.png" alt="Gofannon" width="128">
 </p>
@@ -5,22 +7,585 @@
 <h1 align="center">Gofannon</h1>
 
 <p align="center">
-  <b>Simulador de electrónica en 3D en el navegador</b><br>
-  Monta circuitos en una protoboard, cabléalos a un Arduino, una Raspberry Pi Pico o un ESP32,<br>
-  escribe el programa y mira cómo funciona, como si fuera de verdad.
+  <b>3D electronics simulator in the browser · Simulador de electrónica en 3D en el navegador</b>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-PolyForm%20Noncommercial%201.0.0-blue" alt="Licencia"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.0.0-green" alt="Versión 1.0.0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue" alt="License"></a>
+  <img src="https://img.shields.io/badge/version-1.0.0-green" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/Docker-x86__64%20%7C%20ARM64-2496ED?logo=docker&logoColor=white" alt="Docker">
+</p>
+
+<p align="center">
+  <b><a href="#english">🇬🇧 English</a></b> &nbsp;·&nbsp; <b><a href="#español">🇪🇸 Español</a></b>
+</p>
+
+<p align="center">
+  📘 <a href="Installation-guide.pdf">Installation guide</a> · <a href="Usage-guide.pdf">Usage guide</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  📗 <a href="Guia-de-instalacion.pdf">Guía de instalación</a> · <a href="Guia-de-uso.pdf">Guía de uso</a>
+</p>
+
+<p align="center">
+  Build circuits on a breadboard, wire them to an Arduino, a Raspberry Pi Pico or an ESP32,<br>
+  write the program and watch it work as if it were real.<br><br>
+  <i>Monta circuitos en una protoboard, cabléalos a un Arduino, una Raspberry Pi Pico o un ESP32,<br>
+  escribe el programa y mira cómo funciona, como si fuera de verdad.</i>
 </p>
 
 ---
 
+# English
+
+*Gofannon is the smith god of Welsh mythology, master of craftsmen.*
+
+Gofannon runs on your own computer, server or NAS with Docker and is used from the browser. There are no compilers or anything else to install. You build the circuit on a 3D breadboard, program it in the Arduino language, and the simulation computes real voltages and currents. Displays show what your code draws, buzzers make sound and, if you get something wrong, LEDs burn out just like in real life.
+
+Optionally, you can **link your Claude account**. That gives you an electronics assistant that **creates new parts from their datasheets** (including PDFs you upload), suggests code and projects, and answers questions.
+
+> 📘 **Full guides in English (PDF, with screenshots):** [Installation guide](Installation-guide.pdf) · [Usage guide](Usage-guide.pdf)
+
+> **About the interface:** the web interface is in Spanish. In this guide, button and menu names are written exactly as they appear on screen, with an English translation in brackets the first time they appear.
+
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [First access](#first-access)
+- [Linking your Claude account](#linking-your-claude-account)
+- [How to use it](#how-to-use-it)
+- [Claude chat: parts from datasheets, code and questions](#claude-chat-parts-from-datasheets-code-and-questions)
+- [Pico and ESP32 from another computer (HTTPS)](#pico-and-esp32-from-another-computer-https)
+- [Access from outside your home](#access-from-outside-your-home)
+- [Configuration](#configuration)
+- [Maintenance](#maintenance)
+- [Troubleshooting](#troubleshooting)
+- [What is not simulated](#what-is-not-simulated)
+- [Documentation](#documentation)
+- [License](#license)
+
+---
+
+## Features
+
+**Simulator**
+- **3D breadboards:** mini, half, full or custom size, up to 6 at once.
+- **Main boards:** Arduino Uno and Nano, Raspberry Pi Pico, ESP32 DevKitC, ESP32-S3 AMOLED 1.75", Raspberry Pi 4/5 header and a bench power supply.
+- **Over 240 parts** with a 3D model and behaviour based on their datasheet: passives, LEDs and displays, transistors and MOSFETs, ICs (555, op-amps, 74HC/CD4000 logic, ATtiny85…), sensors, OLED/TFT/e-paper/LCD displays, RFID, GPS and radio modules, motors, servos, relays and more.
+- **Real electrical simulation:** live voltages, currents and power. It warns when datasheet limits are exceeded: LEDs and resistors that burn out, pins sourcing too much current, short circuits, and 3.3 V pins receiving 5 V.
+- **Real Arduino libraries**, also on the Pico and ESP32. The common ones come preinstalled and you can add any other from the library manager.
+- **Your own firmware on the ESP32-S3 AMOLED:** upload your Arduino project as a `.zip` and it is fully emulated, with touchscreen, buttons, SD card, RTC, battery and audio.
+
+**Editing and documentation**
+- **Everything can be moved at any time,** even while the simulation is running: parts, wire ends, breadboards with everything on them, and the main board.
+- **Beginner mode:** shows what each hole is connected to and warns about typical mistakes (reversed LED, reversed electrolytic capacitor…).
+- **2D view:** breadboard from above, schematic with voltages, inline view and net labels. Exports to SVG or PNG.
+- **Project sheet:** bill of materials, assembly, schematic, connections, power consumption, warnings and code. Print it, save it as PDF or export it to Markdown.
+- **Serial monitor,** undo and redo, and projects saved on the server.
+
+**Claude chat** (optional)
+- **Creates new parts** from their datasheet, which it looks up online or that you **attach as a PDF or image**.
+- **Writes code and projects,** which you send to the editor with one click.
+- **Answers questions** about electronics and your circuit.
+- **Each installation links its own Claude account** from the web interface. No API key needed.
+
+**Installation**
+- Installers for **Windows, macOS, Linux, Raspberry Pi and NAS**, with an automatically generated username and password.
+- Docker image for **x86_64 and ARM64**.
+
+## Requirements
+
+| | Minimum | Recommended |
+|---|---|---|
+| **CPU** | 64-bit (x86_64 or ARM64) | 4 cores |
+| **Free memory** | 2 GB | 4 GB |
+| **Free disk** | 4 GB | 6 GB |
+| **Browser** | Recent Chrome, Edge or Firefox | Chrome or Edge |
+| **Internet** | During installation and for the Claude chat | |
+| **Software** | [Docker](https://docs.docker.com/get-docker/) (Docker Desktop on Windows and macOS) | |
+
+The simulation runs in each user's browser, so the server can be modest. What it works hardest at is compiling code: a couple of seconds each time.
+
+> ARM64 (Raspberry Pi 4/5, Apple Silicon Macs) is supported, but it has mostly been tested on x86_64.
+
+## Installation
+
+Get the project in one of these ways:
+
+- **With Git:**
+  ```bash
+  git clone https://github.com/Gredix42/Gofannon.git
+  cd Gofannon
+  ```
+- **Without Git:** download the `.zip` of the latest version from [Releases](https://github.com/Gredix42/Gofannon/releases), or use the green **Code → Download ZIP** button, and unzip it.
+
+The first installation takes **between 5 and 20 minutes**, because it downloads the compilers. When it finishes, the installer shows the web address, username and password.
+
+### Windows
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) with the default options (keep **WSL 2** ticked), restart if asked, and open it. Wait until it shows **Engine running** in green.
+2. In the project folder, right-click `install.ps1` → **Run with PowerShell**.
+3. When it finishes, the browser opens. Log in with the username and password shown in the window.
+
+If Windows blocks the script, open PowerShell in the folder and type:
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+> Docker Desktop must be running for the web app to work. In its settings you can enable *Start Docker Desktop when you sign in*.
+
+### macOS
+
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/), the Apple Silicon or Intel version depending on your Mac, and open it.
+2. In Terminal, inside the project folder:
+   ```bash
+   sh install.sh
+   ```
+3. Open `http://localhost:8090` and log in with the username and password it shows.
+
+### Linux and Raspberry Pi
+
+Works on Ubuntu, Debian, Linux Mint, Fedora, 64-bit Raspberry Pi OS, etc.
+
+```bash
+# If you don't have Docker:
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER      # log out and back in
+
+# Install Gofannon (inside the project folder):
+sh install.sh
+```
+
+Open `http://localhost:8090` or, from another computer on your network, `http://DEVICE-IP:8090`.
+
+> **Raspberry Pi:** you need 64-bit Raspberry Pi OS and, ideally, 4 GB of RAM. The first build can take more than half an hour.
+
+### NAS (QNAP, Synology, Unraid, TrueNAS, OpenMediaVault)
+
+| Brand | Docker app | Where to enable SSH |
+|---|---|---|
+| QNAP | Container Station | Control Panel → Telnet/SSH |
+| Synology | Container Manager | Control Panel → Terminal & SNMP |
+| Unraid, TrueNAS, OpenMediaVault | Docker (built in or as a plugin) | System settings |
+
+1. Install the Docker app from the NAS app store.
+2. Copy the project folder to a shared folder, for example `/share/Container/gofannon` or `/volume1/docker/gofannon`. If your NAS takes snapshots or backups, choose a folder included in them.
+3. Connect over SSH and run:
+   ```bash
+   cd /path/to/gofannon
+   sudo sh install.sh
+   ```
+4. Open `http://NAS-IP:8090`.
+
+**Port in use:** if another app already uses port 8090, install with a different port. With `sudo`, the variable goes after it:
+```bash
+sudo WEB_PORT=8095 sh install.sh
+```
+
+**Without SSH:** you can also create the project from the NAS Docker app using `docker-compose.yml`. First copy `.env.example` to `.env` and set a password in `APP_PASS`.
+
+### Manual installation
+
+```bash
+cp .env.example .env      # edit it and set a password in APP_PASS
+docker compose up -d --build
+```
+
+### What's in the repository
+
+| File or folder | What it's for |
+|---|---|
+| `install.ps1` | Installer for Windows |
+| `install.sh` | Installer for macOS, Linux, Raspberry Pi and NAS |
+| `docker-compose.yml` | How the container is started |
+| `.env.example` | Settings template. The installer creates your `.env` from it |
+| `app/` | The application |
+| `LICENSE`, `NOTICE` | License, authorship and third-party notices |
+| `Installation-guide.pdf`, `Usage-guide.pdf` | Full guides with screenshots, in English |
+| `Guia-de-instalacion.pdf`, `Guia-de-uso.pdf` | The same guides in Spanish |
+
+Installing also creates `.env` (your settings) and `data/` (your projects and Claude session). They are the only things that are yours: everything else can be replaced when updating. Neither is uploaded to the repository.
+
+## First access
+
+1. Open the address the installer gave you: `http://localhost:8090` on the same computer or `http://DEVICE-IP:8090` from another one.
+2. Log in with the username and password. They are also in `.env` (`APP_USER` and `APP_PASS`).
+3. At the top left you'll see the version and a status line:
+
+| Indicator | Meaning |
+|---|---|
+| `arduino-cli ✓` | Can compile for Arduino Uno and Nano |
+| `ESP32 (wasm) ✓` | Can compile for the Pico and ESP32 boards |
+| `Claude ✓` / `Claude — sin cuenta` | Whether the chat has an account linked |
+
+Click **Ejemplo** (Example) and then **▶ Ejecutar** (Run). If the LED blinks, the installation is complete.
+
+> During the first few minutes, the app installs the most common Arduino libraries in the background. If a compile says a library is missing, wait a little and try again.
+
+## Linking your Claude account
+
+The chat is **optional**: everything else works without an account.
+
+> **Gofannon does not ship with any account. Each installation links its own.** You need a paid Claude subscription (Pro, Max, Team or Enterprise). The chat uses your subscription through Claude Code, **not an API key**: there are no extra charges and usage counts towards your plan's limits.
+
+### Option 1: from the web app (recommended)
+
+1. Open the **Claude** tab in the right-hand panel.
+2. Click **Conectar mi cuenta** (Link my account). claude.ai opens in another tab. If the browser blocks it, use the «Abre este enlace» (Open this link) link.
+3. Sign in to claude.ai and authorize access.
+4. Copy the whole code that claude.ai shows you.
+5. Go back to the app, paste it and click **Terminar** (Finish).
+6. You'll see **✓ Cuenta de Claude conectada** (Claude account linked) and a test confirming that Claude responds.
+
+You have 10 minutes between steps 2 and 5. If time runs out or the code fails, click **Volver a empezar** (Start over).
+
+### Option 2: paste a token generated on another computer
+
+1. On any computer with [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) installed, run `claude setup-token`. You get a token that starts with `sk-ant-oat01-`.
+2. In the app: **Claude** tab → **Ya tengo un token** (I already have a token) → paste it → **Guardar** (Save).
+
+### Option 3: in the `.env` file (administrators)
+
+Put the token in `CLAUDE_CODE_OAUTH_TOKEN=` and apply the change with `docker compose up -d`. If a token was also saved from the web app, that one is used.
+
+### Check, change or unlink
+
+With an account linked, the Claude tab shows **Probar** (Test), which asks a minimal question, and **Desconectar** (Unlink), which deletes the token from the server.
+
+### Account security
+
+- The token is stored **only on your server** (`data/claude-config/`). It is never sent to the browser or shown on screen.
+- It lasts one year. When it expires, the test fails: unlink and link again.
+- **Anyone who can access your web app can use the chat with your account.** That's why the installer sets a username and password.
+- Inside the app, Claude **can only search the internet and read the files you attach**. It does not run commands or touch your projects or the server.
+
+## How to use it
+
+> This is a summary. The [Usage guide](Usage-guide.pdf) covers everything with screenshots.
+
+### The screen
+
+| Area | What's there |
+|---|---|
+| **Top bar** | Project name, Nuevo (New), Abrir (Open), Guardar (Save), Ejemplo (Example), Ficha (Sheet), undo and redo, main board, Cable (Wire) and its colour, ▶ Ejecutar (Run) and ■ Parar (Stop) |
+| **Left panel** | Project base (board, breadboards, beginner mode), part search and part list by category and, at the bottom, the **Propiedades** (Properties) of the selection |
+| **Centre** | The 3D workbench with the view cube and a context help bar |
+| **Right panel** | Tabs **Código** (Code), **Monitor serie** (Serial monitor), **Claude**, **Avisos** (Warnings) and **Vista 2D** (2D view) |
+
+### Your first circuit: a blinking LED
+
+1. **Nuevo** → give it a name → **Arduino Uno** → **Crear proyecto** (Create project).
+2. **Pasivos** (Passives) → **Resistencia 220 Ω** → click on the breadboard. `R` rotates it and `Esc` cancels.
+3. **Optoelectrónica** (Optoelectronics) → **LED rojo 5 mm** (red LED), with the long leg (anode) in the same column as the resistor.
+4. **Cable** (`W`): from the free column of the resistor to pin 13. Another wire from the LED's short leg to GND.
+5. In the **Código** tab:
+   ```cpp
+   void setup() {
+     pinMode(13, OUTPUT);
+   }
+
+   void loop() {
+     digitalWrite(13, HIGH);
+     delay(500);
+     digitalWrite(13, LOW);
+     delay(500);
+   }
+   ```
+6. **▶ Ejecutar**: it compiles and the LED blinks.
+
+> Try removing the resistor: the **Avisos** tab will say too much current is flowing and, if you insist, the LED will burn out.
+
+### Camera
+
+| Action | How |
+|---|---|
+| Rotate | Right mouse button and drag |
+| Pan | Middle button, or `Shift` + right button |
+| Zoom | Mouse wheel |
+| Fixed views | Click a face, edge or corner of the view cube |
+| Home view | ⌂ button next to the cube |
+
+### Parts
+
+The library has **over 240 parts**, each with a 3D model and behaviour based on its datasheet:
+
+| Category | Examples |
+|---|---|
+| Passives | Resistors from 10 Ω to 1 MΩ, ceramic and electrolytic capacitors |
+| Input | Push buttons, potentiometers, encoder, joystick, membrane keypads, switches |
+| Optoelectronics | 3 and 5 mm LEDs, RGB LED, infrared LED, 7-segment displays |
+| Semiconductors | Diodes, zeners, bipolar, Darlington and MOSFET transistors |
+| Integrated circuits | NE555, op-amps, 74HC and CD4000 logic, drivers, ATtiny85, ATmega328P |
+| Sensors | Temperature, humidity, pressure, light, colour, distance, motion, gas, current, compass… |
+| Displays | OLED, TFT (also touch), Nokia 5110, e-paper, character LCD |
+| Modules | RFID, GPS, clock, microSD, Bluetooth, I2C LCD/OLED, LED matrices, NeoPixel strips |
+| Communications | GSM, ESP-01 Wi-Fi, HC-12, DFPlayer, RS485, nRF24, LoRa, CAN, NFC, IR emitter |
+| Actuators and power | Servos, DC and stepper motors, relays, buzzers, motor drivers, converters, charger |
+| Power supply | Regulators, batteries, 18650 and LiPo cells |
+
+- **Place:** click the part (or **Buscar pieza…**, Search part) and click on the breadboard. The bottom bar shows which hole each leg goes into.
+- **Move:** drag it, even while the simulation is running.
+- **Several at once:** `Shift` + drag draws a selection box; `Shift` + click adds or removes. They move together with their wires.
+- **Delete:** select and press `Del`.
+- **Properties:** selecting a part shows which hole each pin goes to, its datasheet limits, **live measurements** (voltage, current, power…) and its settings: resistor value, potentiometer position, light or temperature seen by a sensor… If it has a datasheet, the link appears.
+- **Beginner mode:** each free hole shows what it's connected to (red `+` 5 V, orange `+` 3.3 V, blue `−` ground, and the signal name). It warns about typical mistakes.
+
+### Wires
+
+- **Make a wire:** **Cable** or `W`, click the start and then the end. The marker turns green on free points and red on occupied ones.
+- **Colour:** pick it in the box next to the **Cable** button before drawing.
+- **Move an end:** select the wire and drag the orange dot.
+- **Shape it:** drag its control points. Double-click a point to remove it.
+- **Pads and connectors under the board:** in wire mode they appear labelled so you can wire them.
+
+### Breadboards
+
+From the project base: mini (17 columns), half (30), full (63) or custom size; **up to 6 breadboards** (their holes are named `2.a1`, `3.tp5`…). They move with everything plugged into them and rotate 90° when empty.
+
+### Main boards
+
+| Board | Programmable | What is simulated |
+|---|---|---|
+| Arduino Uno R3 | Yes (emulated ATmega328P) | Digital, analog, PWM, interrupts, serial, I2C and SPI. Warns if a pin exceeds 40 mA; the USB fuse trips at 500 mA |
+| Arduino Nano | Yes | Same as the Uno, plus A6 and A7 |
+| Raspberry Pi Pico | Yes (WebAssembly) | GPIO, PWM, ADC (GP26-28), interrupts, serial, I2C, SPI and on-board LED (GP25) |
+| ESP32 DevKitC | Yes (WebAssembly) | GPIO, PWM/LEDC, 12-bit ADC, DAC, interrupts, serial, I2C, SPI, Preferences and FreeRTOS tasks |
+| ESP32-S3 AMOLED 1.75" | Yes (your project as `.zip`) | Round touchscreen, buttons, SD, RTC, battery and audio |
+| Raspberry Pi 4/5 (40 pins) | No | 5 V and 3.3 V supply and 3.3 V logic levels |
+| Bench power supply | No | 0-30 V with current limit |
+
+> The Pico and ESP32 boards work at **3.3 V**: if a pin receives 5 V, the board is marked as damaged.
+
+### Programming
+
+- The **Código** tab uses the Arduino language, just like the Arduino IDE.
+- **▶ Ejecutar** saves, compiles on the server and starts the board. If nothing changed, it reuses the previous build. Errors appear in the log below.
+- **Libraries:** the common ones are already there. If one is missing, use **Instalar librería…** (Install library) and type its name as it appears in the Arduino library manager.
+- **Serial monitor:** shows what your program writes with `Serial.print`. What you type in the box reaches it through `Serial.read`.
+
+### Simulation and warnings
+
+While the circuit runs, the simulator computes real voltages and currents and compares them with each part's datasheet:
+
+- **LEDs:** an LED above its maximum current warns and, at double, burns out.
+- **Resistors:** a resistor dissipating too much heats up and eventually burns out.
+- **Pins:** a pin sourcing too much current warns and can be damaged.
+- **Short circuits:** they trip the power supply protection.
+- **Transistors and MOSFETs:** they use real models (cut-off, active region, saturation).
+
+The **Avisos** tab collects everything, with the parts and holes involved. A burnt part is replaced with **Sustituir pieza** (Replace part) in its Properties.
+
+### Interacting with the circuit
+
+| I want to… | How |
+|---|---|
+| Press a button | Hold the mouse on it while the simulation runs |
+| Turn a potentiometer, joystick or encoder | Controls in **Propiedades** |
+| Change the light, temperature, distance… a sensor sees | Set the value in **Propiedades** |
+| Touch a touchscreen | Click or drag on the screen |
+| Use a membrane keypad | Its keys in **Propiedades** |
+| Send text to the board | **Monitor serie** box |
+
+Displays show in 3D exactly what your code draws, and buzzers and speakers play through your computer's speakers.
+
+### ESP32-S3 AMOLED: your own firmware
+
+With the Waveshare ESP32-S3-Touch-AMOLED-1.75 board, the Code tab becomes a firmware panel to emulate a complete Arduino project:
+
+1. **⬆ Subir proyecto (.zip)** (Upload project): zip the folder that contains the `.ino`. If it has `tools/sdcard/`, it is used as a virtual SD card.
+2. **▶ Ejecutar:** flashes the firmware and powers the board on.
+3. Touch the screen with the mouse, use the **PWR** and **BOOT** buttons and watch the serial monitor.
+4. You can edit the files right there (`Ctrl` + `S`) and click **⚙ Compilar** (Compile).
+
+### 2D view, schematic and project sheet
+
+- **2D view:** breadboard from above, **schematic** with simulated voltages, inline view and net labels. Hovering over a line highlights its connection. Exports to **SVG** or **PNG**.
+- **Ficha** (Sheet): generates a document with a cover and 3D capture, bill of materials with references (R1, D1, U1…), assembly, schematic, connections, power consumption, warnings, code and your notes. You can **print it or save it as PDF**, or download it as **Markdown**.
+
+### Saving and opening projects
+
+**Guardar** stores the assembly, code, notes and a copy of the parts it uses on the server. **Abrir proyecto…** lists saved projects. `Ctrl` + `Z` and `Ctrl` + `Y` undo and redo.
+
+### Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| `W` | Wire mode (again to exit) |
+| `R` | Rotate the part while placing it |
+| `M` | Move the selected part |
+| `Del` | Delete the selection |
+| `Esc` | Cancel and clear the selection |
+| `Ctrl` + `Z` / `Ctrl` + `Y` | Undo / redo |
+| `Ctrl` + `A` | Select all |
+| `Shift` + drag | Selection box |
+| `Shift` + click | Add to or remove from the selection |
+| `Enter` in the chat | Send (`Shift` + `Enter`: new line) |
+
+## Claude chat: parts from datasheets, code and questions
+
+The **Claude** tab is an electronics assistant built into the simulator. First you need to [link your account](#linking-your-claude-account).
+
+### Adding new parts
+
+Ask for a part, for example: *"add an SCD40 CO2 sensor"*. Claude looks up its datasheet and proposes the part: pinout, electrical limits and behaviour. The app checks it and, if it's valid, the **Añadir a la biblioteca** (Add to library) button appears.
+
+### Uploading your own datasheets
+
+Click **📎 Adjuntar ficha** (Attach datasheet), **drag a PDF** into the chat or **paste an image**: up to 4 files of 25 MB each (`MAX_UPLOAD_MB`). Claude uses your document as the main source and the part stays **linked to your copy of the datasheet**, which you'll see in its Properties.
+
+It's the most reliable way to add uncommon components, modules with no documentation online, or a specific manufacturer's version.
+
+### Code and projects
+
+Ask for a program or a complete project, for example: *"make me a thermometer with the DHT22 and the OLED"*. If it replies with code, **Usar este código en el editor** (Use this code in the editor) sends it to the Code tab, ready to run.
+
+### Electronics questions
+
+Ask which resistor to use for an LED, why your circuit doesn't work, or how to use an IC. The conversation continues until you click **Nueva conversación** (New conversation).
+
+> **Privacy:** inside the app, Claude can only search the internet and read the files you attach. It cannot touch your projects or the server.
+
+## Pico and ESP32 from another computer (HTTPS)
+
+The Pico and ESP32 boards are emulated with a browser feature (`SharedArrayBuffer`) that is only allowed on secure connections: `https://` or `localhost`.
+
+- **On the same computer** (`http://localhost:8090`) everything works.
+- **From another computer** using `http://IP:8090`, the Arduino Uno and Nano work, but the Pico and ESP32 ask for HTTPS.
+
+**Option A: exception in Chrome or Edge** (quickest, for your home network)
+1. Open `chrome://flags/#unsafely-treat-insecure-origin-as-secure` (in Edge, `edge://flags/#…`).
+2. Enter the app's address, for example `http://192.168.1.50:8090`.
+3. Set it to **Enabled** and click **Relaunch**. It has to be done in each browser.
+
+**Option B: real HTTPS**, with [Tailscale](https://tailscale.com/) (*Serve* feature) or a reverse proxy with a certificate (Caddy, Nginx Proxy Manager, Traefik…).
+
+> If you use a reverse proxy, it must keep the `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` headers the app sends. Without them, the Pico and ESP32 won't work.
+
+## Access from outside your home
+
+The simplest and safest way is to **not open ports on your router** and use a private network such as Tailscale (free for personal use). Install it on the Gofannon machine and on your phone or laptop, and connect to `http://100.x.y.z:8090`. Its *Serve* feature also gives you HTTPS.
+
+If you publish it on the internet with your own domain, **always set a username and password** and use a reverse proxy with HTTPS. Remember that anyone who gets in can use your Claude account's quota.
+
+## Configuration
+
+Settings live in the `.env` file. After changing something, run `docker compose up -d`.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `WEB_PORT` | Web port | `8090` |
+| `APP_USER`, `APP_PASS` | Username and password (empty = no password) | `admin` / random |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude token (better to link from the web app) | empty |
+| `CHAT_TIMEOUT_MS` | Maximum time for a chat reply | `240000` (4 min) |
+| `MAX_UPLOAD_MB` | Maximum size of each chat attachment | `25` |
+| `AUTO_LIBS` | `1` = install common libraries at startup | `1` |
+| `CPU_LIMIT`, `MEM_LIMIT` | Container CPU and memory limits | `2.0` / `2g` |
+
+## Maintenance
+
+Run the commands inside the installation folder. On Linux and NAS, add `sudo` if you get "permission denied".
+
+| Command | What for |
+|---|---|
+| `docker compose ps` | Check it's running (`healthy` = all good) |
+| `docker compose logs -f` | Live log |
+| `docker compose restart` | Restart |
+| `docker compose down` | Stop |
+| `docker compose up -d` | Start, or apply `.env` changes |
+
+### Updating to a new version
+
+1. Back up `data/` and `.env`.
+2. **With Git:** run `git pull`. **Without Git:** delete the `app/` folder and copy in the new version's folder along with the other files, without touching `data/` or `.env`.
+3. Run the installer again: it keeps your settings and data.
+4. Reload the browser without cache (`Ctrl` + `F5`).
+
+### Backups
+
+```bash
+docker compose stop
+# copy the data/ folder and the .env file wherever you want
+docker compose start
+```
+
+Each project is a file in `data/projects/`.
+
+### Uninstalling
+
+```bash
+docker compose down --rmi all
+```
+
+Then delete the folder. **This also deletes your projects:** copy `data/` first if you want to keep them.
+
+## Troubleshooting
+
+First, check the log: `docker compose logs --tail 100`.
+
+| Symptom | Solution |
+|---|---|
+| "No encuentro Docker" / "Docker no responde" (Docker not found / not responding) | Open Docker Desktop and wait until it's ready. On Linux: `sudo systemctl start docker` |
+| "permission denied … Docker daemon" | Use `sudo` or add your user to the `docker` group |
+| "port is already allocated" | Change `WEB_PORT` in `.env` and run the installer again |
+| The build fails while downloading | Temporary network issue: run the installer again. Some NAS need DNS servers added (see below) |
+| Windows: "running scripts is disabled" | `powershell -ExecutionPolicy Bypass -File install.ps1` |
+| I don't know the username and password | They're in `.env` (`APP_USER`, `APP_PASS`) |
+| The Pico or ESP32 ask for HTTPS | [Pico and ESP32 from another computer](#pico-and-esp32-from-another-computer-https) |
+| `arduino-cli ✗` in the header | Run the installer again |
+| "No such file or directory" on an `#include` | That library is missing: **Instalar librería…** |
+| "No se pudo iniciar la sesión de Claude Code" (couldn't start Claude Code session) | The server has no internet or a proxy blocks it. Use option 2 to link Claude |
+| The Claude test says "Authentication error" | Token expired or revoked: **Desconectar** and link again |
+| "Claude tardó demasiado" (Claude took too long) | Increase `CHAT_TIMEOUT_MS` in `.env` |
+| It's slow | The simulation runs in your browser: close heavy tabs and use Chrome or Edge |
+
+**DNS on some NAS:** if the app starts but can't install libraries or use the chat, add this to `docker-compose.yml`, below `restart: unless-stopped` and with the same indentation, then run `docker compose up -d`:
+
+```yaml
+    dns:
+      - 1.1.1.1
+      - 9.9.9.9
+```
+
+If none of this solves it, [open an issue](https://github.com/Gredix42/Gofannon/issues) with the version (top left in the app), your system and the last lines of `docker compose logs --tail 100`.
+
+## What is not simulated
+
+- The ESP32's own Wi-Fi and Bluetooth. External modules (ESP-01, HC-05, SIM800L…) do respond to their commands.
+- The Pico's PIO and second core.
+- High-frequency effects: noise, interference and real radio frequency.
+- Generic parts with no behaviour of their own can be placed and wired, and their power supply is monitored, but they do nothing else.
+
+If a part is missing, **ask Claude for it in the chat** or upload its datasheet.
+
+## Documentation
+
+- [Installation guide (PDF)](Installation-guide.pdf): installation on each system, Claude account, HTTPS, maintenance and troubleshooting.
+- [Usage guide (PDF)](Usage-guide.pdf): every simulator feature, with screenshots.
+
+Also available in Spanish: [Guía de instalación](Guia-de-instalacion.pdf) · [Guía de uso](Guia-de-uso.pdf).
+
+## License
+
+Gofannon is distributed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**.
+
+- ✔ You can **use, modify and share it for free for non-commercial purposes**: personal use, learning, schools, non-profit associations…
+- ✘ **No commercial use is allowed**, including of modified versions.
+- Third-party components listed in [`NOTICE`](NOTICE) keep their own licenses.
+
+*Independent project, not affiliated with Anthropic, Arduino, Raspberry Pi or Espressif. Product names are trademarks of their respective owners.*
+
+<p align="right"><a href="#readme-top">⬆ Back to top</a> · <a href="#español">🇪🇸 Leer en español</a></p>
+
+---
+
+# Español
+
 *Gofannon es el dios herrero de la mitología galesa, maestro de los artesanos.*
 
 Gofannon se instala en tu propio equipo, servidor o NAS con Docker y se usa desde el navegador. No hace falta instalar compiladores ni nada más. Montas el circuito en una protoboard en 3D, lo programas con el lenguaje de Arduino y la simulación calcula tensiones y corrientes reales. Las pantallas muestran lo que dibuja tu código, los zumbadores suenan y, si te equivocas, los LED se queman igual que en la realidad.
+
+> 📗 **Guías completas en español (PDF, con capturas):** [Guía de instalación](Guia-de-instalacion.pdf) · [Guía de uso](Guia-de-uso.pdf)
 
 Opcionalmente puedes **conectar tu cuenta de Claude**. Así tienes un asistente de electrónica que **crea piezas nuevas a partir de sus fichas técnicas** (también de PDF que le subas), propone código y proyectos y resuelve dudas.
 
@@ -179,7 +744,8 @@ docker compose up -d --build
 | `.env.example` | Plantilla de ajustes. El instalador crea con ella tu `.env` |
 | `app/` | El programa |
 | `LICENSE`, `NOTICE` | Licencia y avisos de autoría y de componentes de terceros |
-| `Guia-de-instalacion.pdf`, `Guia-de-uso.pdf` | Guías completas con capturas |
+| `Guia-de-instalacion.pdf`, `Guia-de-uso.pdf` | Guías completas con capturas, en español |
+| `Installation-guide.pdf`, `Usage-guide.pdf` | Las mismas guías en inglés |
 
 Al instalar se crean además `.env` (tus ajustes) y `data/` (tus proyectos y la sesión de Claude). Son lo único tuyo: todo lo demás se puede reemplazar al actualizar. Ninguno de los dos se sube al repositorio.
 
@@ -539,6 +1105,8 @@ Si echas en falta una pieza, **pídesela a Claude en el chat** o súbele su fich
 - [Guía de instalación (PDF)](Guia-de-instalacion.pdf): instalación en cada sistema, cuenta de Claude, HTTPS, mantenimiento y problemas.
 - [Guía de uso (PDF)](Guia-de-uso.pdf): todas las funciones del simulador, con capturas.
 
+También en inglés: [Installation guide](Installation-guide.pdf) · [Usage guide](Usage-guide.pdf).
+
 ## Licencia
 
 Gofannon se distribuye con la **[PolyForm Noncommercial License 1.0.0](LICENSE)**.
@@ -548,3 +1116,5 @@ Gofannon se distribuye con la **[PolyForm Noncommercial License 1.0.0](LICENSE)*
 - Los componentes de terceros indicados en [`NOTICE`](NOTICE) mantienen su propia licencia.
 
 *Proyecto independiente, sin relación con Anthropic, Arduino, Raspberry Pi ni Espressif. Los nombres de productos son marcas de sus respectivos propietarios.*
+
+<p align="right"><a href="#readme-top">⬆ Volver arriba</a> · <a href="#english">🇬🇧 Read in English</a></p>
