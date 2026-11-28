@@ -1,0 +1,34 @@
+Gofannon — simulador de electrónica en 3D en el navegador
+
+Required Notice: Copyright (c) 2026 Gredix
+
+Gofannon se distribuye con la licencia PolyForm Noncommercial 1.0.0 (archivo LICENSE,
+https://polyformproject.org/licenses/noncommercial/1.0.0). Se permite usarlo, modificarlo y
+compartirlo solo para fines no comerciales. Ninguna versión modificada puede usarse con fines
+comerciales.
+
+Gofannon is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE). Any
+commercial use, including of modified versions, is not permitted.
+
+
+COMPONENTES DE TERCEROS
+=======================
+
+Los siguientes componentes NO están cubiertos por la licencia de Gofannon y mantienen la suya:
+
+Incluidos en este repositorio
+- app/fwsim/vendor/Arduino_GFX/: parte de Arduino_GFX (moononournation), derivada de
+  Adafruit GFX. Licencia BSD (ver app/fwsim/vendor/Arduino_GFX/license.txt).
+- app/public/models/kicad/: mallas convertidas de las librerías de modelos 3D de KiCad
+  (kicad-packages3D). Licencia CC BY-SA 4.0 con la excepción de uso en diseños de KiCad.
+  Estos archivos se distribuyen con esa misma licencia.
+
+Descargados al construir la imagen Docker (no incluidos en el repositorio)
+- Dependencias de npm (Three.js, avr8js, Express y otras): cada una con su licencia,
+  indicada en su paquete.
+- arduino-cli y los cores de Arduino, wasi-sdk, Claude Code y las librerías de Arduino que
+  descarga app/fwsim/tools/simlibs.mjs (Adafruit, U8g2, GxEPD2, RF24, LoRa…): cada una con
+  su propia licencia.
+
+Claude y Claude Code son productos de Anthropic. Gofannon no incluye ninguna cuenta: cada
+instalación conecta la suya y su uso se rige por las condiciones de Anthropic.

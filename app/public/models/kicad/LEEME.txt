@@ -1,0 +1,6 @@
+Modelos 3D de KiCad (https://github.com/KiCad/kicad-packages3D), convertidos con
+tools/kicad2mesh.mjs a un formato compacto para la web.
+
+Licencia: CC-BY-SA 4.0 con la excepción de KiCad: los diseños que usan estos modelos no
+quedan cubiertos por la licencia. Créditos: KiCad Library Team y colaboradores.
+https://www.kicad.org/libraries/license/

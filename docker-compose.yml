@@ -1,0 +1,29 @@
+# Gofannon — simulador de electrónica en 3D en el navegador.
+# Arranque:  docker compose up -d --build     (o ./install.sh, que además prepara el .env)
+# Los ajustes (puerto, usuario, contraseña…) van en el archivo .env, no aquí.
+name: gofannon
+
+services:
+  gofannon:
+    build:
+      context: ./app
+      # Construir con la red del equipo: evita problemas de DNS de algunas redes de Docker
+      # (NAS, VPN…) al descargar arduino-cli, el compilador y las librerías.
+      network: host
+    image: gofannon:1.0.0
+    container_name: gofannon
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8090}:8080"
+    env_file: .env
+    volumes:
+      # Tus datos: proyectos, piezas, librerías de Arduino y la conexión con Claude.
+      # Haz copia de esta carpeta y no la borres al actualizar.
+      - ./data:/data
+    # Límite de recursos: compilar da picos cortos de CPU. La simulación corre en el
+    # navegador de cada usuario, no en el servidor.
+    cpus: ${CPU_LIMIT:-2.0}
+    mem_limit: ${MEM_LIMIT:-2g}
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true

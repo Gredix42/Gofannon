@@ -1,0 +1,12 @@
+{
+  "name": "Gofannon · simulador de electrónica",
+  "short_name": "Gofannon",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#1565c0",
+  "background_color": "#16181d",
+  "display": "standalone",
+  "start_url": "/"
+}

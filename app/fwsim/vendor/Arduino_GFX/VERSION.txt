@@ -1,0 +1,1 @@
+Arduino_GFX (moononournation) commit 0019504baf7d, solo los archivos del lienzo por software. Licencia BSD: license.txt

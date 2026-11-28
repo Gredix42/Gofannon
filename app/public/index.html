@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gofannon — simulador de electrónica</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">
+  <meta name="theme-color" content="#1565c0">
+</head>
+<body data-mode="select">
+  <header>
+    <strong class="logo"><img src="/icons/favicon-32.png" alt="" class="logo-ico">Gofannon <small id="appVer" class="ver"></small></strong>
+    <input id="projName" value="sin-titulo" title="Nombre del proyecto">
+    <button id="btnNew" title="Nuevo proyecto: elige el core">Nuevo</button>
+    <select id="projList"><option value="">Abrir proyecto…</option></select>
+    <button id="btnSave">💾 Guardar</button>
+    <button id="btnExample">Ejemplo</button>
+    <button id="btnSheet" title="Ficha del proyecto: materiales, montaje, esquema, conexiones, consumos y código. Se imprime o se guarda en PDF">📄 Ficha</button>
+    <span class="sep"></span>
+    <button id="btnUndo" title="Deshacer (Ctrl+Z)">↶</button>
+    <button id="btnRedo" title="Rehacer (Ctrl+Y)">↷</button>
+    <span class="sep"></span>
+    <button id="btnCore" title="Core del proyecto (placa principal)">🧠 Uno</button>
+    <span class="sep"></span>
+    <button id="btnWire" title="Modo cable (W)">〰 Cable</button>
+    <input type="color" id="wireColor" value="#e53935" title="Color del cable">
+    <span class="sep"></span>
+    <button id="btnRun" class="primary">▶ Ejecutar</button>
+    <button id="btnStop">■ Parar</button>
+    <span class="grow"></span>
+    <small id="health" class="muted"></small>
+  </header>
+
+  <main>
+    <aside id="left">
+      <details id="basePanel" open>
+        <summary>⚙ Base del proyecto</summary>
+        <label>Core (placa principal)<select id="baseCore"></select></label>
+        <label>Protoboard<select id="baseBB"></select></label>
+        <div id="baseCustom" hidden>
+          <label>Columnas <input type="number" id="baseCols" min="5" max="120" step="1"></label>
+          <label class="inline"><input type="checkbox" id="baseRails"> Raíles de alimentación (+ / −)</label>
+        </div>
+        <div id="baseBoards" class="bboards"></div>
+        <small id="baseInfo" class="muted"></small>
+        <label class="inline beginner"><input type="checkbox" id="baseBeginner"> 🎓 Modo principiante: señalizar conexiones (+, −, señales)</label>
+      </details>
+      <input id="search" placeholder="Buscar pieza…">
+      <div class="uno-note">El core (placa principal) está a la izquierda de la protoboard; sus pines se cablean directamente. Sin nada seleccionado, aquí abajo ves sus controles.</div>
+      <div id="palette"></div>
+      <h3>Propiedades</h3>
+      <div id="props"></div>
+    </aside>
+
+    <section id="center">
+      <div id="viewport"></div>
+      <div id="hint"></div>
+      <div id="marquee"></div>
+      <div id="toasts"></div>
+    </section>
+
+    <aside id="right">
+      <nav class="tabs">
+        <button data-tab="code" class="active">Código</button>
+        <button data-tab="serial">Monitor serie</button>
+        <button data-tab="chat">Claude</button>
+        <button data-tab="warn">Avisos <span id="warnBadge" class="badge"></span></button>
+        <button data-tab="schem">Vista 2D</button>
+      </nav>
+      <div id="tab-code" class="tab active">
+        <div id="fwPanel">
+          <div class="row">
+            <select id="fwSel" title="Firmware que se graba en la placa"></select>
+            <button id="fwUpload" title="Sube la carpeta del proyecto comprimida en .zip">⬆ Subir proyecto (.zip)</button>
+            <input type="file" id="fwZip" accept=".zip,application/zip" hidden>
+          </div>
+          <small id="fwInfo" class="muted"></small>
+          <small id="fwCompiler" class="err"></small>
+          <div class="row">
+            <select id="fwFile" title="Archivo del proyecto"></select>
+            <button id="fwSave" title="Guardar el archivo (Ctrl+S)">💾</button>
+            <button id="fwBuild" class="primary" title="Guarda y compila en el servidor">⚙ Compilar</button>
+          </div>
+          <textarea id="fwCode" spellcheck="false"></textarea>
+          <div class="row">
+            <button id="fwSdReset" title="Vuelve a copiar la SD que venía en el proyecto">💾 Restaurar SD</button>
+            <button id="fwNvsReset" title="Borra Preferences/NVS y la hora del RTC">🧹 Borrar memoria</button>
+            <button id="fwDel" class="danger" title="Borra el firmware del servidor">🗑</button>
+          </div>
+        </div>
+        <textarea id="code" spellcheck="false"></textarea>
+        <div class="row"><button id="btnLib">Instalar librería…</button></div>
+        <pre id="compileLog" class="console"></pre>
+      </div>
+      <div id="tab-serial" class="tab">
+        <pre id="serialOut" class="console tall"></pre>
+        <input id="serialIn" placeholder="Enviar al Arduino (Enter)…">
+      </div>
+      <div id="tab-chat" class="tab">
+        <div id="claudeAcct" class="acct"><small class="muted">Comprobando la cuenta de Claude…</small></div>
+        <div class="row"><small class="muted">Pide piezas nuevas («añade un sensor DHT22»), adjunta su ficha técnica o pide ideas de proyectos.</small><button id="chatNew">Nueva conversación</button></div>
+        <div id="chatLog"></div>
+        <div id="chatFiles"></div>
+        <textarea id="chatIn" rows="3" placeholder="Escribe a Claude… (Enter envía, Mayús+Enter salto de línea). Arrastra aquí un PDF o pega una imagen."></textarea>
+        <div class="row">
+          <button id="chatAttach" title="Adjuntar ficha técnica (PDF, imagen o texto)">📎 Adjuntar ficha</button>
+          <input type="file" id="chatFileIn" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.csv,.md,application/pdf,image/*,text/plain,text/csv" hidden>
+          <button id="chatSend" class="primary">Enviar</button>
+        </div>
+        <div id="chatDrop">Suelta aquí la ficha técnica</div>
+      </div>
+      <div id="tab-warn" class="tab">
+        <ul id="warnList"></ul>
+      </div>
+      <div id="tab-schem" class="tab">
+        <div class="row seg" id="v2dMode">
+          <button data-v2d="bb" class="active">Protoboard</button><button data-v2d="classic">Esquema</button><button data-v2d="wires">En fila</button><button data-v2d="labels">Etiquetas de red</button>
+          <span style="flex:1"></span><label class="muted" title="Exportar con fondo blanco (para imprimir o documentación)"><input type="checkbox" id="v2dLight"> fondo blanco</label><button id="v2dSvg" title="Descargar esta vista como SVG (vectorial)">⬇ SVG</button><button id="v2dPng" title="Descargar esta vista como imagen PNG">⬇ PNG</button><button id="schemOpen">⤢ Ampliar</button>
+        </div>
+        <p class="muted" id="v2dHelp"></p>
+        <div id="schem"></div>
+      </div>
+    </aside>
+  </main>
+  <dialog id="schemDialog" class="schemDialog">
+    <form method="dialog" class="row"><b style="flex:1">Esquema del montaje</b><button>Cerrar</button></form>
+    <div id="schemBig"></div>
+  </dialog>
+  <dialog id="coreDialog">
+    <form method="dialog">
+      <h2 id="coreDlgTitle">Nuevo proyecto</h2>
+      <label class="dlg-name">Nombre del proyecto <input id="coreDlgName" placeholder="mi-proyecto"></label>
+      <p class="muted">Elige el <b>core</b> (la placa principal). Se colocará junto a la protoboard.</p>
+      <div id="coreCards"></div>
+      <div class="row end"><button type="button" id="coreDlgCancel">Cancelar</button><button id="coreDlgOk" class="primary">Crear proyecto</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/dist/app.js"></script>
+</body>
+</html>

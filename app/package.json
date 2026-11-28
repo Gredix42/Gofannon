@@ -1,0 +1,22 @@
+{
+  "name": "gofannon",
+  "version": "1.0.0",
+  "description": "Gofannon: simulador de protoboard y microcontroladores (Arduino, Pico, ESP32) en 3D en el navegador, autoalojado con Docker",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=esm --minify --sourcemap --outfile=public/dist/app.js && esbuild fwsim/web/fwworker.js --bundle --format=esm --minify --sourcemap --outfile=public/dist/fwworker.js",
+    "start": "node server.js",
+    "dev": "npm run build && node server.js",
+    "build:fwsim": "node fwsim/tools/build.mjs --runtime"
+  },
+  "dependencies": {
+    "avr8js": "^0.21.1",
+    "express": "^4.22.3",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

@@ -1,0 +1,17 @@
+# Ajustes y datos de cada instalación
+.env
+data/
+
+# Dependencias y compilados (se generan al construir la imagen)
+node_modules/
+app/public/dist/
+app/fwsim/lib/
+app/fwsim/vendor/libs/
+
+# Varios
+*.log
+.DS_Store
+Thumbs.db
+
+# Se genera al compilar (choca en mayúsculas/minúsculas en Windows y macOS)
+app/fwsim/runtime/include/MD_MAX72XX.h
